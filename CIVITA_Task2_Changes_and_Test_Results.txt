@@ -1,0 +1,99 @@
+CIVITA v9.01 - Task 2: Changes and Browser Test Results
+Date: November 29, 2026
+
+Updated application:
+CIVITA-v9.01_Task2_HS_Feedback_Review.html
+
+Purpose
+Review the Plot Digitizer changes requested in feedback from high school
+students and fix problems reproduced during direct browser testing.
+
+Feedback items and results
+
+1. Manual tracing of black-and-white curves
+   Tested separate solid black and dashed gray curves on the raster-only
+   synthetic figure. Manual point placement, source zoom to 800%, and
+   panning were exercised. The curves remained separate after saving
+   and reopening.
+
+   Fixed zoom-dependent point selection: dots and their selection radius
+   now use screen pixels, making it possible to add nearby points while
+   zoomed in. Coordinate labels remain optional.
+
+2. Circular and oval curves
+   Tested tracing an oval in sequence around its outline. Point-placement
+   order is preserved rather than sorting the points by X.
+
+   Added a Close loop button. It appends a copy of the first point to the
+   end of a path-ordered curve. The button is disabled when the loop is
+   already closed, the curve has fewer than three points, or the curve
+   uses X ordering. The saved oval contained matching first and last
+   coordinates and retained its order after reopening.
+
+   The reconstruction connects sampled points with straight segments.
+   More samples are needed for a visually smoother outline.
+
+3. Renaming curves
+   Tested inline renaming and verified that the curve name and point
+   data survived saving and reopening.
+
+   Replaced the Add Curve naming prompt with the inline naming editor.
+   The embedded browser did not support the original prompt dialog.
+
+4. Reversing axes
+   Tested Reverse X and Reverse Y on the asymmetric reversed-axis
+   synthetic plot. Both display directions matched the source figure.
+   Point coordinates were compared before and after toggling the
+   controls and remained unchanged. Both settings survived reopening.
+
+5. Editing plotted points
+   Tested selecting a source-image point, changing a coordinate,
+   deleting a point, and restoring changes with Undo.
+
+   Added Enter-key handling so a coordinate edit applies immediately.
+   An invalid value such as "50a" was rejected, the previous coordinate
+   was retained, and an explanation was displayed. A coordinate edit
+   and a point deletion were restored using Undo.
+
+Other fixes from the browser review
+
+- Corrected the source canvas styling so the source image retains its
+  aspect ratio.
+- Removed grid sizing that caused the reconstruction to overlap the
+  controls in narrower windows. Narrow layouts now place the controls
+  below the plots.
+- Made the source overlay use the same ordering as the reconstruction:
+  placement order for loops and X order for ordinary curves. This avoids
+  a stray return segment after inserting a point into an X-sorted curve.
+- Updated source overlays after point edits and Undo, including when
+  image-edit mode is off.
+- Refreshed curve diagnostics when the curve list or ordering changes.
+
+Validation scope
+
+Testing used the local browser preview and the three-page
+CIVITA_HS_Feedback_Test_Plots.pdf:
+  Page 1: Closed oval / cyclic curve.
+  Page 2: Both axes reversed.
+  Page 3: Monochrome scanned-style curves.
+
+The narrow layout and a 1440 x 900 desktop viewport were inspected.
+Browser interaction and save/reopen checks provided the validation.
+These results are not a claim of a comprehensive automated test suite.
+
+Known limitations and remaining validation
+
+- Automatic raster tracing still skips black and gray lines. Use manual
+  tracing for these curves. This update does not add automatic
+  monochrome tracing.
+- Calibration must be completed before adding points on the source
+  image. A missing or stale calibration requires recalibration.
+- Testing covered the synthetic figures, not real research papers or
+  every possible plot, scale, scan quality, and interaction sequence.
+- Further validation with representative research figures is needed.
+
+Status
+All five requested workflows passed the synthetic-PDF browser checks.
+The problems reproduced during this review were fixed and retested.
+This does not establish that the entire application is free of bugs.
+
